@@ -22,14 +22,14 @@ A web dashboard shows the results and a diagnosis page lets you upload an X-ray 
 
 ## Headline results (seed 42, best-round accuracy)
 
-| Hospital | Local | FedAvg | FedBN | FedBN gain |
+| Hospital | Local | FedAvg | FedBN | FedBN gain over FedAvg |
 |---|---:|---:|---:|---:|
-| H1 — Guangzhou (NORMAL / PNEUMONIA) | 96.7% | 94.8% | 95.4% | +0.7 pp |
-| H2 — Qatar/Dhaka (NORMAL / TB) | 99.6% | 99.2% | 100.0% | +0.8 pp |
-| H3 — Qatar (COVID19 / NORMAL / PNEUMONIA) | 87.5% | 87.5% | 89.2% | +1.7 pp |
-| **Mean** | **94.6%** | **93.8%** | **94.9%** | **+1.1 pp** |
+| H1 — Guangzhou (NORMAL / PNEUMONIA) | 97.4% | 94.1% | 94.8% | +0.7 pp |
+| H2 — Qatar/Dhaka (NORMAL / TB) | 100.0% | 94.2% | 99.6% | +5.4 pp |
+| H3 — Qatar (COVID19 / NORMAL / PNEUMONIA) | 89.4% | 86.1% | 88.1% | +1.9 pp |
+| **Mean** | **95.6%** | **91.5%** | **94.1%** | **+2.7 pp** |
 
-FedBN beats FedAvg at every hospital. Full CSVs and charts are in `results/`.
+FedBN beats FedAvg at every hospital in the generated seed-42 results. Full CSVs and charts are in `results/`.
 
 ---
 
@@ -85,13 +85,7 @@ pip install -e .
 > `--extra-index-url` line and the `torch`/`torchvision` lines with the CPU wheels from
 > https://pytorch.org/get-started/locally/
 
-### 3. Install additional runtime dependencies
-
-```powershell
-pip install fastapi uvicorn pillow matplotlib
-```
-
-### 4. Download the three datasets from Kaggle
+### 3. Download the three datasets from Kaggle
 
 Place them under `data/raw/` exactly as shown:
 
